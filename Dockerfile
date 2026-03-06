@@ -5,6 +5,7 @@ RUN apt update && \
     DEBIAN_FRONTEND=noninteractive apt install --yes \
         curl \
         diffutils \
+        file \
         git \
         jq \
         unzip \
