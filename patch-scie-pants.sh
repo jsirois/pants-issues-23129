@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 # Split apart the production scie-pants binary so we can edit it.
 SCIE=split pants /tmp/scie-pants-split
@@ -9,7 +9,8 @@ unzip -qd tools.pex-edit tools.pex
 patch tools.pex-edit/scie_pants/install_pants.py /tmp/tools.pex-patch
 rm tools.pex
 cd tools.pex-edit/
-zip -qr ../tools.pex .
+echo '#!/usr/bin/env python' | cat - <(zip -qr - .) > ../tools.pex
+chmod +x ../tools.pex
 cd ..
 
 # Now fix up the lift manifest to account for the above.
