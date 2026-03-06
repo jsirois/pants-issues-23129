@@ -1,0 +1,3 @@
+source .env
+export PANTS_LOCAL_STORE_DIR=/tmp/$USER/pants/lmdb_store
+export PANTS_NAMED_CACHES_DIR=/tmp/$USER/pants/named_caches

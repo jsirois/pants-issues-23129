@@ -1,0 +1,12 @@
+--- tools.pex-edit/scie_pants/install_pants.py.orig	2026-03-06 15:33:24.864702937 +0000
++++ tools.pex-edit/scie_pants/install_pants.py	2026-03-06 15:33:54.962522351 +0000
+@@ -105,7 +105,7 @@
+                     "--disable-cache",
+                     str(venv_dir),
+                 ],
+-                env={"PEX_TOOLS": "1"},
++                env={**os.environ, "PEX_TOOLS": "1"},
+                 check=True,
+                 stdout=subprocess.PIPE,
+                 stderr=subprocess.STDOUT,
+
