@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
 # Split apart the production scie-pants binary so we can edit it.
 SCIE=split pants /tmp/scie-pants-split
 
