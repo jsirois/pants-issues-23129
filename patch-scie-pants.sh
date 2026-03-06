@@ -5,10 +5,12 @@ set -euo pipefail
 # Split apart the production scie-pants binary so we can edit it.
 SCIE=split pants /tmp/scie-pants-split
 
-# Edit the tool.pex with the install bug.
+# Edit the tool.pex with the install bug(s).
 cd /tmp/scie-pants-split/
 unzip -qd tools.pex-edit tools.pex
 patch tools.pex-edit/scie_pants/install_pants.py /tmp/tools.pex-patch
+cp tools.pex-edit/PEX-INFO .
+jq '.strip_pex_env = false' PEX-INFO > tools.pex-edit/PEX-INFO
 rm tools.pex
 cd tools.pex-edit/
 echo '#!/usr/bin/env python' | cat - <(zip -qr - .) > ../tools.pex
